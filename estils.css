@@ -1,238 +1,304 @@
-:root {
-  --colorPrincipal: #1976d2;
-  --colorPrincipalHover: #125da3;
-  --colorText: #333;
-}
-
+/* --- Requeriments Generals --- */
 body {
-  align-items: flex-start;
-  background: #f2f2f2;
-  display: flex;
-  font-family: "Open Sans", sans-serif;
-  justify-content: center;
-  min-height: 100vh;
-  padding-top: 40px;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f4f9;
 }
 
-/* Form container */
-form.formulari {
-  background: white;
-  border-radius: 12px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-  padding: 40px;
-  width: 360px;
+/* Navbar amb Flexbox */
+.navbar {
+    display: flex; /* Layout principal amb Flexbox */
+    justify-content: center;
+    background-color: #333;
+    padding: 10px 0;
 }
 
-/* Field wrapper */
-.camp {
-  margin-bottom: 50px;
-  position: relative;
+.navbar a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    margin: 0 5px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease; /* Mínim 5 elements amb transition (1) */
 }
 
-/* Text-like inputs (email, tel, search, number, date/time, etc.) */
-.camp input[list],
-.camp input[type="date"],
-.camp input[type="datetime-local"],
-.camp input[type="email"],
-.camp input[type="month"],
-.camp input[type="number"],
-.camp input[type="search"],
-.camp input[type="tel"],
-.camp input[type="text"],
-.camp input[type="time"],
-.camp input[type="week"] {
-  background-color: #fff;
-  border: 2px solid #ccc;
-  border-radius: 6px;
-  box-sizing: border-box;
-  font-family: "Open Sans", sans-serif;
-  font-size: 16px;
-  padding: 10px 12px;
-  transition: border-color 0.3s ease;
-  width: 100%;
+.navbar a:hover {
+    background-color: #555;
 }
 
-/* Textarea and select */
-.camp select,
-.camp textarea {
-  background-color: #fff;
-  border: 2px solid #ccc;
-  border-radius: 6px;
-  box-sizing: border-box;
-  font-family: "Open Sans", sans-serif;
-  font-size: 16px;
-  padding: 10px 12px;
-  transition: border-color 0.3s ease;
-  width: 100%;
+/* --- Estils del Formulari --- */
+.form-container {
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 20px;
+    background-color: white;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
 }
 
-.camp textarea {
-  min-height: 100px;
-  resize: vertical;
+.custom-form label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #333;
 }
 
-/* Focus state for inputs, textarea and select */
-.camp input[list]:focus,
-.camp input[type="date"]:focus,
-.camp input[type="datetime-local"]:focus,
-.camp input[type="email"]:focus,
-.camp input[type="month"]:focus,
-.camp input[type="number"]:focus,
-.camp input[type="search"]:focus,
-.camp input[type="tel"]:focus,
-.camp input[type="text"]:focus,
-.camp input[type="time"]:focus,
-.camp input[type="week"]:focus,
-.camp select:focus,
-.camp textarea:focus {
-  border-color: var(--colorPrincipal);
-  outline: none;
+/* Base per a la majoria d'inputs, textarea i select */
+.custom-form input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="reset"]):not([type="color"]):not([type="range"]),
+.custom-form textarea,
+.custom-form select {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 16px;
+    transition: border-color 0.4s ease, box-shadow 0.4s ease; /* Mínim 5 elements amb transition (2) */
 }
 
-/* Fixed label */
-.fixedLabel {
-  color: var(--colorPrincipal);
-  font-size: 12px;
-  left: -5px;
+/* INPUTS PERSONALITZATS PER TIPUS */
+
+/* number, email, tel, date, time */
+input[type="number"], input[type="email"], input[type="tel"], input[type="date"], input[type="time"] {
+    background-color: #f9f9f9;
 }
 
-/* Select arrow decoration (single select) */
-.camp select:not([multiple]) {
-  appearance: none;
-  background-image:
-    linear-gradient(45deg, transparent 50%, #888 50%),
-    linear-gradient(135deg, #888 50%, transparent 50%),
-    linear-gradient(to right, transparent, transparent);
-  background-position:
-    calc(100% - 18px) calc(50% - 3px),
-    calc(100% - 12px) calc(50% - 3px),
-    calc(100% - 30px) 0;
-  background-repeat: no-repeat;
-  background-size: 6px 6px, 6px 6px, 1px 100%;
-  padding-right: 36px;
+/* textarea */
+textarea {
+    resize: vertical;
 }
 
-/* Multiple select */
-.camp select[multiple] {
-  height: auto;
-  padding-right: 10px;
+/* select */
+select {
+    appearance: none; /* Amaga l'estil per defecte en alguns navegadors */
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path fill="%23333" d="M9.293 12.95l.707.707L15 9.707V9l-5.707 5.707zM10 5l5 5h-10l5-5z"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 10px top 50%;
+    background-size: 12px;
 }
 
-/* Help text */
-.ajuda {
-  color: #666;
-  font-size: 13px;
-  margin-top: 6px;
+/* color */
+input[type="color"] {
+    height: 40px;
+    padding: 0;
+    border: 2px solid #ccc;
+    cursor: pointer;
 }
 
-/* Error text (validació HTML5) */
-.error {
-  color: #d00;
-  display: none;
-  font-size: 13px;
-  margin-top: 6px;
+/* range */
+input[type="range"] {
+    margin-top: 10px;
+    /* Estils específics per a navegadors (WebKit) */
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+}
+input[type="range"]::-webkit-slider-runnaule {
+    height: 8px;
+    background: #ddd;
+    border-radius: 4px;
+    cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    margin-top: -6px; /* Ajustar per centrar */
+    height: 20px;
+    width: 20px;
+    border-radius: 50%;
+    background: #007bff;
+    cursor: pointer;
+    transition: background-color 0.3s ease; /* Mínim 5 elements amb transition (3) */
+}
+input[type="range"]::-webkit-slider-thumb:hover {
+    background: #0056b3;
 }
 
-/* Mostrar error només quan l'input és invàlid,
-   no està buit (sense placeholder) i no té el focus */
-.camp input:invalid:not(:placeholder-shown):not(:focus) + .error {
-  display: block;
+/* CHECKBOX VS RADIO (Personalització) */
+
+fieldset {
+    border: 1px solid #ddd;
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 5px;
 }
 
-/* File input */
-.camp input[type="file"] {
-  border: none;
-  font-family: "Open Sans", sans-serif;
-  font-size: 14px;
-  width: 100%;
+legend {
+    font-weight: bold;
+    padding: 0 10px;
+    color: #007bff;
 }
 
-/* Color input */
-.camp input[type="color"] {
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  height: 36px;
-  margin-top: 6px;
-  padding: 0;
-  width: 60px;
+/* Amagar input original i personalitzar amb label */
+input[type="checkbox"], input[type="radio"] {
+    display: none; /* Amagar l'input original */
 }
 
-/* Range sliders */
-.camp input[type="range"] {
-  -webkit-appearance: none;
-  appearance: none;
-  background: transparent;
-  margin-bottom: 8px;
-  margin-top: 24px;
-  width: 100%;
+.custom-form label[for] {
+    display: inline-block;
+    padding: 5px 10px 5px 30px; /* Espai per al custom check/radio */
+    position: relative;
+    cursor: pointer;
+    margin-right: 15px;
+    font-weight: normal;
 }
 
-/* Track (WebKit) */
-.camp input[type="range"]::-webkit-slider-runnable-track {
-  background: #ccc;
-  border-radius: 3px;
-  height: 6px;
+/* Pseudoelement per a dibuixar el custom checkbox/radio */
+.custom-form label[for]::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    border: 2px solid #007bff;
+    background-color: white;
+    transition: all 0.2s ease; /* Mínim 5 elements amb transition (4) */
 }
 
-/* Thumb (WebKit) */
-.camp input[type="range"]::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  background: var(--colorPrincipal);
-  border-radius: 50%;
-  cursor: pointer;
-  height: 18px;
-  margin-top: -6px;
-  transition: background 0.2s ease;
-  width: 18px;
+/* Custom Checkbox: quadrat */
+input[type="checkbox"] + label[for]::before {
+    border-radius: 3px;
 }
 
-.camp input[type="range"]::-webkit-slider-thumb:hover {
-  background: var(--colorPrincipalHover);
+/* Custom Radio: rodó (Diferenciació visual clara) */
+input[type="radio"] + label[for]::before {
+    border-radius: 50%;
 }
 
-/* Track (Firefox) */
-.camp input[type="range"]::-moz-range-track {
-  background: #ccc;
-  border-radius: 3px;
-  height: 6px;
+/* Dibuixar el check/dot quan està :checked */
+.custom-form label[for]::after {
+    content: '';
+    position: absolute;
+    left: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+    opacity: 0; /* Amagat per defecte */
 }
 
-/* Thumb (Firefox) */
-.camp input[type="range"]::-moz-range-thumb {
-  background: var(--colorPrincipal);
-  border: none;
-  border-radius: 50%;
-  cursor: pointer;
-  height: 18px;
-  width: 18px;
+/* Checkbox - Dibuixa un tic (√) */
+input[type="checkbox"]:checked + label[for]::after {
+    content: '✓';
+    font-size: 14px;
+    color: white;
+    left: 3px;
+    top: 50%;
+    /* Estil per fer-lo semblar un tic */
+}
+input[type="checkbox"]:checked + label[for]::before {
+    background-color: #007bff;
+    border-color: #007bff;
 }
 
-/* Progress bar */
-progress {
-  height: 16px;
-  width: 100%;
+/* Radio - Dibuixa un punt rodó (dot) */
+input[type="radio"]:checked + label[for]::after {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #007bff;
+    left: 7px;
+    opacity: 1; /* Mostra el punt */
+}
+input[type="radio"]:checked + label[for]::before {
+    border-color: #007bff;
 }
 
-/* Meter */
-meter {
-  height: 16px;
-  width: 100%;
+/* --- ESTATS VISUALS PERSONALITZATS --- */
+
+/* :focus (Transició animada OBLIGATÒRIA) */
+.custom-form input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="reset"]):not([type="color"]):not([type="range"]):focus,
+.custom-form textarea:focus,
+.custom-form select:focus {
+    border-color: #007bff; /* Color del borde al fer focus */
+    box-shadow: 0 0 8px rgba(0, 123, 255, 0.5); /* Ombra al fer focus */
+    outline: none;
 }
 
-/* Button */
-button {
-  background: var(--colorPrincipal);
-  border: none;
-  border-radius: 6px;
-  color: white;
-  cursor: pointer;
-  font-size: 16px;
-  padding: 12px;
-  transition: background 0.3s ease;
-  width: 100%;
+/* :valid i :invalid (Validació visual) */
+
+/* Mínim 3 camps amb validació visual */
+
+/* :required */
+/* Indica que és requerit abans de la interacció */
+input:required:not(:placeholder-shown) {
+    border-left: 5px solid orange;
 }
 
-button:hover {
-  background: var(--colorPrincipalHover);
+
+/* :invalid (Quan el camp és requerit i buit, o quan no compleix el pattern/tipus) */
+input:not([type="checkbox"]):not([type="radio"]):invalid:not(:focus):not(:placeholder-shown) {
+    border: 2px solid #dc3545; /* Vermell per invàlid */
+    box-shadow: 0 0 5px rgba(220, 53, 69, 0.5);
 }
+
+/* :valid (Quan el camp compleix tots els criteris de validació) */
+input:not([type="checkbox"]):not([type="radio"]):valid:not(:focus):not(:placeholder-shown) {
+    border: 2px solid #28a745; /* Verd per vàlid */
+}
+
+/* Estils de botons */
+.form-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+}
+
+.form-buttons button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.1s ease; /* Mínim 5 elements amb transition (5) */
+}
+
+button[type="submit"] {
+    background-color: #007bff;
+    color: white;
+}
+
+button[type="submit"]:hover {
+    background-color: #0056b3;
+    transform: translateY(-1px);
+}
+
+button[type="reset"] {
+    background-color: #6c757d;
+    color: white;
+}
+
+button[type="reset"]:hover {
+    background-color: #5a6268;
+    transform: translateY(-1px);
+}
+
+
+/* --- LAYOUT RESPONSIVE --- */
+
+@media (max-width: 768px) {
+    .form-container {
+        margin: 20px;
+        padding: 15px;
+    }
+    .form-buttons {
+        flex-direction: column;
+    }
+    .form-buttons button {
+        margin-bottom: 10px;
+        width: 100%;
+    }
+    .navbar {
+        flex-direction: column;
+    }
+    .navbar a {
+        width: 100%;
+        text-align: center;
+        margin: 5px 0;
+    }
+}
+
