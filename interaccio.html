@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interacció amb CSS</title>
+  <link rel="stylesheet" href="estils.css" />
+</head>
+<body id="pagina-interaccio">
+
+  <!-- 🔧 Menú toggle -->
+  <header>
+    <input type="checkbox" id="menu-toggle" />
+    <label for="menu-toggle" class="menu-icon" aria-label="Mostrar/Ocultar menú">☰</label>
+    <nav>
+      <!-- Menú escriptori -->
+      <ul>
+        <li><a href="index.html">Formulari</a></li>
+        <li><a href="interaccio.html">Interactivitat CSS</a></li>
+      </ul>
+
+      <!-- Menú mòbil -->
+      <ul class="mobile-menu">
+        <li><a href="index.html">Formulari</a></li>
+        <li><a href="interaccio.html">Interactivitat CSS</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- 🔧 Pestanyes (Tabs) - Compatible sin :has() -->
+  <section class="tabs-container">
+    <!-- Inputs de radio -->
+    <input type="radio" name="tab" id="tab1" class="tab-input" checked />
+    <input type="radio" name="tab" id="tab2" class="tab-input" />
+    <input type="radio" name="tab" id="tab3" class="tab-input" />
+
+    <!-- Botons -->
+    <div class="tabs">
+      <label for="tab1" class="tab-label">Pestanya 1</label>
+      <label for="tab2" class="tab-label">Pestanya 2</label>
+      <label for="tab3" class="tab-label">Pestanya 3</label>
+    </div>
+
+    <!-- Continguts (com a germans dels inputs) -->
+    <div class="tab-content content-1">
+      <h2>Contingut de la Pestanya 1</h2>
+      <p>Aquest és el contingut visible quan la Pestanya 1 està seleccionada.</p>
+    </div>
+    <div class="tab-content content-2">
+      <h2>Contingut de la Pestanya 2</h2>
+      <p>Aquí tens la informació de la segona pestanya.</p>
+    </div>
+    <div class="tab-content content-3">
+      <h2>Contingut de la Pestanya 3</h2>
+      <p>I aquest és el contingut de la tercera pestanya!</p>
+    </div>
+  </section>
+
+  <!-- 🔧 Flip Card -->
+  <section class="flip-card-section">
+    <input type="checkbox" id="flip-toggle" />
+    <div class="flip-card-container">
+      <label for="flip-toggle" class="flip-card" role="button" tabindex="0">
+        <div class="card-face card-front">Clica'm!</div>
+        <div class="card-face card-back">Hola! sóc el dors!</div>
+      </label>
+    </div>
+    <p class="flip-instruction">Fes clic a la targeta per girar-la.</p>
+  </section>
+
+</body>
+</html>

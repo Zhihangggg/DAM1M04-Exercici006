@@ -1,4 +1,4 @@
-/* --- Requeriments Generals --- */
+/* --- Requisits Generals --- */
 body {
     font-family: Arial, sans-serif;
     margin: 0;
@@ -7,7 +7,7 @@ body {
 
 /* Navbar amb Flexbox */
 .navbar {
-    display: flex; /* Layout principal amb Flexbox */
+    display: flex;
     justify-content: center;
     background-color: #333;
     padding: 10px 0;
@@ -19,7 +19,7 @@ body {
     padding: 10px 20px;
     margin: 0 5px;
     border-radius: 5px;
-    transition: background-color 0.3s ease; /* Mínim 5 elements amb transition (1) */
+    transition: background-color 0.3s ease;
 }
 
 .navbar a:hover {
@@ -44,7 +44,7 @@ body {
     color: #333;
 }
 
-/* Base per a la majoria d'inputs, textarea i select */
+/* Base per inputs, textarea, select */
 .custom-form input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="reset"]):not([type="color"]):not([type="range"]),
 .custom-form textarea,
 .custom-form select {
@@ -54,31 +54,26 @@ body {
     border-radius: 4px;
     box-sizing: border-box;
     font-size: 16px;
-    transition: border-color 0.4s ease, box-shadow 0.4s ease; /* Mínim 5 elements amb transition (2) */
+    transition: border-color 0.4s ease, box-shadow 0.4s ease;
 }
 
-/* INPUTS PERSONALITZATS PER TIPUS */
-
-/* number, email, tel, date, time */
+/* Estils per tipus */
 input[type="number"], input[type="email"], input[type="tel"], input[type="date"], input[type="time"] {
     background-color: #f9f9f9;
 }
 
-/* textarea */
 textarea {
     resize: vertical;
 }
 
-/* select */
 select {
-    appearance: none; /* Amaga l'estil per defecte en alguns navegadors */
+    appearance: none;
     background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path fill="%23333" d="M9.293 12.95l.707.707L15 9.707V9l-5.707 5.707zM10 5l5 5h-10l5-5z"/></svg>');
     background-repeat: no-repeat;
     background-position: right 10px top 50%;
     background-size: 12px;
 }
 
-/* color */
 input[type="color"] {
     height: 40px;
     padding: 0;
@@ -86,15 +81,18 @@ input[type="color"] {
     cursor: pointer;
 }
 
-/* range */
+/* ✅ CORREGIDO: runnable-track (no "runnaule") */
 input[type="range"] {
+    width: 100%;
     margin-top: 10px;
-    /* Estils específics per a navegadors (WebKit) */
     -webkit-appearance: none;
     appearance: none;
     background: transparent;
+    height: 24px; /* Altura total */
 }
-input[type="range"]::-webkit-slider-runnaule {
+
+/* WebKit (Chrome, Safari) */
+input[type="range"]::-webkit-slider-runnable-track {
     height: 8px;
     background: #ddd;
     border-radius: 4px;
@@ -103,20 +101,38 @@ input[type="range"]::-webkit-slider-runnaule {
 input[type="range"]::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
-    margin-top: -6px; /* Ajustar per centrar */
+    margin-top: -6px;
     height: 20px;
     width: 20px;
     border-radius: 50%;
     background: #007bff;
     cursor: pointer;
-    transition: background-color 0.3s ease; /* Mínim 5 elements amb transition (3) */
+    transition: background-color 0.3s ease;
 }
 input[type="range"]::-webkit-slider-thumb:hover {
     background: #0056b3;
 }
 
-/* CHECKBOX VS RADIO (Personalització) */
+/* Firefox */
+input[type="range"]::-moz-range-track {
+    height: 8px;
+    background: #ddd;
+    border-radius: 4px;
+    cursor: pointer;
+}
+input[type="range"]::-moz-range-thumb {
+    height: 20px;
+    width: 20px;
+    border-radius: 50%;
+    background: #007bff;
+    border: none;
+    cursor: pointer;
+}
+input[type="range"]::-moz-range-thumb:hover {
+    background: #0056b3;
+}
 
+/* CHECKBOX VS RADIO */
 fieldset {
     border: 1px solid #ddd;
     padding: 15px;
@@ -130,21 +146,19 @@ legend {
     color: #007bff;
 }
 
-/* Amagar input original i personalitzar amb label */
 input[type="checkbox"], input[type="radio"] {
-    display: none; /* Amagar l'input original */
+    display: none;
 }
 
 .custom-form label[for] {
     display: inline-block;
-    padding: 5px 10px 5px 30px; /* Espai per al custom check/radio */
+    padding: 5px 10px 5px 30px;
     position: relative;
     cursor: pointer;
     margin-right: 15px;
     font-weight: normal;
 }
 
-/* Pseudoelement per a dibuixar el custom checkbox/radio */
 .custom-form label[for]::before {
     content: '';
     position: absolute;
@@ -155,20 +169,16 @@ input[type="checkbox"], input[type="radio"] {
     height: 20px;
     border: 2px solid #007bff;
     background-color: white;
-    transition: all 0.2s ease; /* Mínim 5 elements amb transition (4) */
+    transition: all 0.2s ease;
 }
 
-/* Custom Checkbox: quadrat */
 input[type="checkbox"] + label[for]::before {
     border-radius: 3px;
 }
-
-/* Custom Radio: rodó (Diferenciació visual clara) */
 input[type="radio"] + label[for]::before {
     border-radius: 50%;
 }
 
-/* Dibuixar el check/dot quan està :checked */
 .custom-form label[for]::after {
     content: '';
     position: absolute;
@@ -176,24 +186,20 @@ input[type="radio"] + label[for]::before {
     top: 50%;
     transform: translateY(-50%);
     transition: transform 0.2s ease, opacity 0.2s ease;
-    opacity: 0; /* Amagat per defecte */
+    opacity: 0;
 }
 
-/* Checkbox - Dibuixa un tic (√) */
 input[type="checkbox"]:checked + label[for]::after {
     content: '✓';
     font-size: 14px;
     color: white;
     left: 3px;
-    top: 50%;
-    /* Estil per fer-lo semblar un tic */
 }
 input[type="checkbox"]:checked + label[for]::before {
     background-color: #007bff;
     border-color: #007bff;
 }
 
-/* Radio - Dibuixa un punt rodó (dot) */
 input[type="radio"]:checked + label[for]::after {
     content: '';
     width: 10px;
@@ -201,46 +207,35 @@ input[type="radio"]:checked + label[for]::after {
     border-radius: 50%;
     background-color: #007bff;
     left: 7px;
-    opacity: 1; /* Mostra el punt */
+    opacity: 1;
 }
 input[type="radio"]:checked + label[for]::before {
     border-color: #007bff;
 }
 
-/* --- ESTATS VISUALS PERSONALITZATS --- */
-
-/* :focus (Transició animada OBLIGATÒRIA) */
+/* --- ESTATS VISUALS --- */
 .custom-form input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="reset"]):not([type="color"]):not([type="range"]):focus,
 .custom-form textarea:focus,
 .custom-form select:focus {
-    border-color: #007bff; /* Color del borde al fer focus */
-    box-shadow: 0 0 8px rgba(0, 123, 255, 0.5); /* Ombra al fer focus */
+    border-color: #007bff;
+    box-shadow: 0 0 8px rgba(0, 123, 255, 0.5);
     outline: none;
 }
 
-/* :valid i :invalid (Validació visual) */
-
-/* Mínim 3 camps amb validació visual */
-
-/* :required */
-/* Indica que és requerit abans de la interacció */
 input:required:not(:placeholder-shown) {
     border-left: 5px solid orange;
 }
 
-
-/* :invalid (Quan el camp és requerit i buit, o quan no compleix el pattern/tipus) */
 input:not([type="checkbox"]):not([type="radio"]):invalid:not(:focus):not(:placeholder-shown) {
-    border: 2px solid #dc3545; /* Vermell per invàlid */
+    border: 2px solid #dc3545;
     box-shadow: 0 0 5px rgba(220, 53, 69, 0.5);
 }
 
-/* :valid (Quan el camp compleix tots els criteris de validació) */
 input:not([type="checkbox"]):not([type="radio"]):valid:not(:focus):not(:placeholder-shown) {
-    border: 2px solid #28a745; /* Verd per vàlid */
+    border: 2px solid #28a745;
 }
 
-/* Estils de botons */
+/* Botons */
 .form-buttons {
     display: flex;
     justify-content: space-between;
@@ -254,14 +249,13 @@ input:not([type="checkbox"]):not([type="radio"]):valid:not(:focus):not(:placehol
     cursor: pointer;
     font-size: 16px;
     font-weight: bold;
-    transition: background-color 0.3s ease, transform 0.1s ease; /* Mínim 5 elements amb transition (5) */
+    transition: background-color 0.3s ease, transform 0.1s ease;
 }
 
 button[type="submit"] {
     background-color: #007bff;
     color: white;
 }
-
 button[type="submit"]:hover {
     background-color: #0056b3;
     transform: translateY(-1px);
@@ -271,15 +265,12 @@ button[type="reset"] {
     background-color: #6c757d;
     color: white;
 }
-
 button[type="reset"]:hover {
     background-color: #5a6268;
     transform: translateY(-1px);
 }
 
-
-/* --- LAYOUT RESPONSIVE --- */
-
+/* --- RESPONSIVE --- */
 @media (max-width: 768px) {
     .form-container {
         margin: 20px;
@@ -302,3 +293,178 @@ button[type="reset"]:hover {
     }
 }
 
+/* ===== INTERACTIVITAT CSS ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: sans-serif;
+    line-height: 1.6;
+    background-color: #f9f9f9;
+    color: #333;
+}
+
+/* Menú toggle */
+header {
+    position: sticky;
+    top: 0;
+    background: #333;
+    color: white;
+    z-index: 100;
+}
+
+.logo {
+    padding: 1rem;
+    font-weight: bold;
+}
+
+#menu-toggle {
+    display: none;
+}
+
+.menu-icon {
+    display: none;
+    font-size: 1.5rem;
+    padding: 1rem;
+    cursor: pointer;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    justify-content: center;
+}
+
+nav li {
+    padding: 1rem 1.5rem;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+.mobile-menu {
+    display: none;
+    flex-direction: column;
+    background: #444;
+}
+
+.mobile-menu li {
+    padding: 0.8rem 1.5rem;
+    border-top: 1px solid #555;
+}
+
+@media (max-width: 768px) {
+    nav ul { display: none; }
+    .menu-icon { display: block; }
+    #menu-toggle:checked ~ nav .mobile-menu {
+        display: flex;
+    }
+}
+
+/* Pestanyes - ✅ SIN :has(), compatible */
+.tabs-container {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.tab-input {
+    display: none;
+}
+
+.tabs {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.tab-label {
+    padding: 0.75rem 1.5rem;
+    background: #ddd;
+    border: 1px solid #ccc;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.tab-label:hover {
+    background: #ccc;
+}
+
+.tab-content {
+    display: none;
+    padding: 1.5rem;
+    background: white;
+    border: 1px solid #ccc;
+    border-top: none;
+}
+
+/* ✅ Compatibilidad total */
+#tab1:checked ~ .content-1,
+#tab2:checked ~ .content-2,
+#tab3:checked ~ .content-3 {
+    display: block;
+}
+
+/* Flip Card */
+#flip-toggle {
+    display: none;
+}
+
+.flip-card-section {
+    text-align: center;
+    margin: 2rem 0;
+}
+
+.flip-card-container {
+    perspective: 1000px;
+    margin: 0 auto;
+    width: fit-content;
+}
+
+.flip-card {
+    width: 200px;
+    height: 200px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+    cursor: pointer;
+    display: block;
+    margin: 0 auto;
+}
+
+#flip-toggle:checked ~ .flip-card-container .flip-card {
+    transform: rotateY(180deg);
+}
+
+.card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-weight: bold;
+    color: white;
+    font-size: 1.2rem;
+}
+
+.card-front {
+    background: #4CAF50;
+}
+
+.card-back {
+    background: #2196F3;
+    transform: rotateY(180deg);
+}
+
+.flip-instruction {
+    margin-top: 1rem;
+    color: #666;
+}
